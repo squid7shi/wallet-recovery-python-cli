@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wallet-recovery-python-cli"
+version = "1.0.0"
+description = "Standard-library CLI toolkit for seed, vault, keystore and wallet.dat recovery workflows."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+wallet-recovery-python = "walletrecovery.engine:main"
+
+[tool.setuptools]
+package-dir = { "" = "lib" }
+packages = ["walletrecovery"]
