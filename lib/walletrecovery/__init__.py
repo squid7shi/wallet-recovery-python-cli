@@ -6,3 +6,8 @@ from .engine import (
     extract_private_keys,
     find_seed_phrases,
     main,
+    recover_wallet_dat,
+)
+
+__all__ = [
+    "RecoveryReport",
