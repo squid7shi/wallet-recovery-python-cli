@@ -11,3 +11,7 @@ from .engine import (
 
 __all__ = [
     "RecoveryReport",
+    "decrypt_vault",
+    "extract_private_keys",
+    "find_seed_phrases",
+    "main",
