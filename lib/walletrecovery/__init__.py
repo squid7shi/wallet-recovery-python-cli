@@ -15,3 +15,7 @@ __all__ = [
     "extract_private_keys",
     "find_seed_phrases",
     "main",
+    "recover_wallet_dat",
+]
+
+__version__ = "1.0.0"
