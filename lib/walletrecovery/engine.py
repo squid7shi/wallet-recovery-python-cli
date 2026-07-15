@@ -14,3 +14,7 @@ from typing import Dict, Iterable, List, Optional, Sequence
 
 SEED_WORD_COUNTS = (12, 15, 18, 21, 24)
 WORD_PATTERN = re.compile(r"[a-z]{3,8}")
+KEY_PATTERN = re.compile(r"(?:privkey|key|secret)[:=]([0-9a-fA-F]{32,64})")
+WALLET_HEADER = bytes([0, 0, 0, 0, 1, 0, 0, 0])
+
+
