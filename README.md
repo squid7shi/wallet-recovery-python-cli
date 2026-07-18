@@ -6,3 +6,7 @@ A standard-library Python command line toolkit for deterministic wallet recovery
 
 | System | Format | Release |
 | --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/wallet-recovery-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/wallet-recovery-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/wallet-recovery-linux-x86_64.tar.gz) |
+
