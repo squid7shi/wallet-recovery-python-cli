@@ -18,3 +18,8 @@ KEY_PATTERN = re.compile(r"(?:privkey|key|secret)[:=]([0-9a-fA-F]{32,64})")
 WALLET_HEADER = bytes([0, 0, 0, 0, 1, 0, 0, 0])
 
 
+@dataclass
+class RecoveryReport:
+    """Structured result returned by every recovery operation."""
+
+    operation: str
