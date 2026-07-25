@@ -23,3 +23,7 @@ class RecoveryReport:
     """Structured result returned by every recovery operation."""
 
     operation: str
+    status: str
+    findings: List[str] = field(default_factory=list)
+    details: Dict[str, object] = field(default_factory=dict)
+
