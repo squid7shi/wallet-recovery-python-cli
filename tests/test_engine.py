@@ -11,3 +11,7 @@ from walletrecovery.engine import (
     recover_wallet_dat,
 )
 
+
+class RecoveryEngineTests(unittest.TestCase):
+    def test_seed_and_key_extraction(self) -> None:
+        words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", "lima"]
