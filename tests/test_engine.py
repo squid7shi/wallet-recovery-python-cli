@@ -15,3 +15,8 @@ from walletrecovery.engine import (
 class RecoveryEngineTests(unittest.TestCase):
     def test_seed_and_key_extraction(self) -> None:
         words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", "lima"]
+        text = "candidate seed: " + " ".join(words) + "\nprivkey=abcdef0123456789abcdef0123456789"
+        seed_report = find_seed_phrases(text, words)
+        self.assertEqual(seed_report.status, "found")
+        self.assertIn(" ".join(words), seed_report.findings)
+        key_report = extract_private_keys(text)
