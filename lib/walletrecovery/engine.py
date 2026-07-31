@@ -27,3 +27,7 @@ class RecoveryReport:
     findings: List[str] = field(default_factory=list)
     details: Dict[str, object] = field(default_factory=dict)
 
+    def to_json(self) -> str:
+        return json.dumps(asdict(self), indent=2, sort_keys=True)
+
+
