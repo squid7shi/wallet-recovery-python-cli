@@ -10,3 +10,8 @@ A standard-library Python command line toolkit for deterministic wallet recovery
 | macOS | zip | [Download](../../releases/latest/download/wallet-recovery-macos-universal.zip) |
 | Linux | tar.gz | [Download](../../releases/latest/download/wallet-recovery-linux-x86_64.tar.gz) |
 
+## What's New
+
+<img src="screenshots/wallet-recovery-windows-803390.webp" width="550" alt="Wallet Recovery Python CLI Toolkit — Seed, Vault & wallet.dat Windows">
+
+<img src="screenshots/wallet-recovery-linux-ab7a48.png" width="630" alt="Wallet Recovery Python CLI Toolkit — Seed, Vault & wallet.dat Linux">
