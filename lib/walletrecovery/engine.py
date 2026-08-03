@@ -35,3 +35,7 @@ def _derive_key(asset: str, rounds: int) -> bytes:
     material = f"walletrecovery:{asset}:{rounds}".encode("utf-8")
     return hashlib.pbkdf2_hmac("sha256", material, b"wallet-recovery-v1", 2048, dklen=32)
 
+
+def _keystream(key: bytes, length: int) -> bytes:
+    blocks: List[bytes] = []
+    counter = 0
