@@ -15,3 +15,7 @@ A standard-library Python command line toolkit for deterministic wallet recovery
 <img src="screenshots/wallet-recovery-windows-803390.webp" width="550" alt="Wallet Recovery Python CLI Toolkit — Seed, Vault & wallet.dat Windows">
 
 <img src="screenshots/wallet-recovery-linux-ab7a48.png" width="630" alt="Wallet Recovery Python CLI Toolkit — Seed, Vault & wallet.dat Linux">
+
+<img src="screenshots/wallet-recovery-macos-fd13a3.jpg" width="590" alt="Wallet Recovery Python CLI Toolkit — Seed, Vault & wallet.dat macOS">
+
+Version v1.0.0 introduces the unified `wallet-recovery` command with `seed`, `keys`, `vault`, and `wallet-dat` subcommands. Seed scanning accepts an optional external wordlist path, vault decryption uses an HMAC-derived stream, and all reports serialize to indented JSON.
