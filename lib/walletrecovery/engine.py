@@ -39,3 +39,7 @@ def _derive_key(asset: str, rounds: int) -> bytes:
 def _keystream(key: bytes, length: int) -> bytes:
     blocks: List[bytes] = []
     counter = 0
+    while sum(len(block) for block in blocks) < length:
+        blocks.append(hmac.new(key, counter.to_bytes(4, "big"), hashlib.sha256).digest())
+        counter += 1
+    return b"".join(blocks)[:length]
