@@ -20,3 +20,7 @@ class RecoveryEngineTests(unittest.TestCase):
         self.assertEqual(seed_report.status, "found")
         self.assertIn(" ".join(words), seed_report.findings)
         key_report = extract_private_keys(text)
+        self.assertEqual(key_report.findings, ["abcdef0123456789abcdef0123456789"])
+
+    def test_vault_round_trip_and_wallet_dat(self) -> None:
+        blob = encrypt_vault("recovered payload", "BTC", rounds=64)
