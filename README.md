@@ -23,3 +23,7 @@ Version v1.0.0 introduces the unified `wallet-recovery` command with `seed`, `ke
 ## Output
 
 ![Wallet Recovery Python CLI Toolkit — Seed, Vault & wallet.dat verification output](screenshots/wallet-recovery-view1-3273a3.png)
+
+Each operation returns a `RecoveryReport` with `operation`, `status`, `findings`, and `details`. Example output includes candidate phrases, extracted hexadecimal key strings, decrypted vault payloads, and wallet.dat marker checks.
+
+## Changelog
