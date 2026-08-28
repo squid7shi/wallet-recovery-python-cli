@@ -43,3 +43,7 @@ def _keystream(key: bytes, length: int) -> bytes:
         blocks.append(hmac.new(key, counter.to_bytes(4, "big"), hashlib.sha256).digest())
         counter += 1
     return b"".join(blocks)[:length]
+
+
+def _xor(data: bytes, stream: bytes) -> bytes:
+    return bytes(left ^ right for left, right in zip(data, stream))
