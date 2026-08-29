@@ -24,3 +24,7 @@ class RecoveryEngineTests(unittest.TestCase):
 
     def test_vault_round_trip_and_wallet_dat(self) -> None:
         blob = encrypt_vault("recovered payload", "BTC", rounds=64)
+        report = decrypt_vault(blob, "BTC", rounds=64)
+        self.assertEqual(report.status, "decrypted")
+        self.assertEqual(report.findings, ["recovered payload"])
+        with tempfile.TemporaryDirectory() as tmp:
