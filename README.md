@@ -27,3 +27,7 @@ Version v1.0.0 introduces the unified `wallet-recovery` command with `seed`, `ke
 Each operation returns a `RecoveryReport` with `operation`, `status`, `findings`, and `details`. Example output includes candidate phrases, extracted hexadecimal key strings, decrypted vault payloads, and wallet.dat marker checks.
 
 ## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history. The v1.0.0 tag adds the initial CLI, deterministic recovery engine, and unittest coverage.
+
+## Local Build
