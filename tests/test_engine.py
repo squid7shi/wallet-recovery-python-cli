@@ -28,3 +28,8 @@ class RecoveryEngineTests(unittest.TestCase):
         self.assertEqual(report.status, "decrypted")
         self.assertEqual(report.findings, ["recovered payload"])
         with tempfile.TemporaryDirectory() as tmp:
+            wallet = Path(tmp) / "wallet.dat"
+            wallet.write_bytes(b"\x00\x00\x00\x00\x01\x00\x00\x00" + base64.b64decode("AAAA"))
+            result = recover_wallet_dat(wallet, ["candidate-one", "candidate-two"])
+            self.assertEqual(result.status, "no-match")
+            self.assertEqual(result.details["markers"], ["legacy-wallet-header"])
