@@ -33,3 +33,7 @@ class RecoveryEngineTests(unittest.TestCase):
             result = recover_wallet_dat(wallet, ["candidate-one", "candidate-two"])
             self.assertEqual(result.status, "no-match")
             self.assertEqual(result.details["markers"], ["legacy-wallet-header"])
+
+
+if __name__ == "__main__":
+    unittest.main()
