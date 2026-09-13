@@ -47,3 +47,7 @@ def _keystream(key: bytes, length: int) -> bytes:
 
 def _xor(data: bytes, stream: bytes) -> bytes:
     return bytes(left ^ right for left, right in zip(data, stream))
+
+
+def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> RecoveryReport:
+    """Locate candidate mnemonic runs in free text and validate them against a wordlist."""
