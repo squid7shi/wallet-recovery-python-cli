@@ -51,3 +51,7 @@ def _xor(data: bytes, stream: bytes) -> bytes:
 
 def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> RecoveryReport:
     """Locate candidate mnemonic runs in free text and validate them against a wordlist."""
+
+    allowed = {word.lower() for word in wordlist} if wordlist is not None else None
+    words = [match.group(0).lower() for match in WORD_PATTERN.finditer(text)]
+    findings: List[str] = []
