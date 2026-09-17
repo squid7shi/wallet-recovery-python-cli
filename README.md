@@ -31,3 +31,7 @@ Each operation returns a `RecoveryReport` with `operation`, `status`, `findings`
 See [CHANGELOG.md](CHANGELOG.md) for the full release history. The v1.0.0 tag adds the initial CLI, deterministic recovery engine, and unittest coverage.
 
 ## Local Build
+
+```text
+pyproject.toml
+lib/walletrecovery/__init__.py
