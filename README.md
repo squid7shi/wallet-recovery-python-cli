@@ -35,3 +35,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history. The v1.0.0 tag ad
 ```text
 pyproject.toml
 lib/walletrecovery/__init__.py
+lib/walletrecovery/engine.py
+bin/wallet-recovery-python.py
+tests/test_engine.py
+```
+
