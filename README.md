@@ -40,3 +40,7 @@ bin/wallet-recovery-python.py
 tests/test_engine.py
 ```
 
+Run the test suite and syntax check from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v
