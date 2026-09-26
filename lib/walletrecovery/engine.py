@@ -55,3 +55,7 @@ def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> Re
     allowed = {word.lower() for word in wordlist} if wordlist is not None else None
     words = [match.group(0).lower() for match in WORD_PATTERN.finditer(text)]
     findings: List[str] = []
+    for size in SEED_WORD_COUNTS:
+        for start in range(0, max(0, len(words) - size + 1)):
+            candidate = words[start : start + size]
+            if allowed is not None and any(word not in allowed for word in candidate):
