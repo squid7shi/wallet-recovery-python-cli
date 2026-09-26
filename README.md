@@ -44,3 +44,7 @@ Run the test suite and syntax check from the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+The CLI can be invoked directly with `python3 bin/wallet-recovery-python.py seed <path>` or through the installed `wallet-recovery-python` entry point.
