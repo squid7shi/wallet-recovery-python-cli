@@ -59,3 +59,7 @@ def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> Re
         for start in range(0, max(0, len(words) - size + 1)):
             candidate = words[start : start + size]
             if allowed is not None and any(word not in allowed for word in candidate):
+                continue
+            if len(set(candidate)) < max(6, size // 2):
+                continue
+            phrase = " ".join(candidate)
