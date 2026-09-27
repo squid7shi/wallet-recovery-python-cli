@@ -63,3 +63,8 @@ def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> Re
             if len(set(candidate)) < max(6, size // 2):
                 continue
             phrase = " ".join(candidate)
+            if phrase not in findings:
+                findings.append(phrase)
+    status = "found" if findings else "empty"
+    return RecoveryReport("seed", status, findings, {"checked_words": len(words)})
+
