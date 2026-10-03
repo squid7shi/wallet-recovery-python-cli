@@ -68,3 +68,7 @@ def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> Re
     status = "found" if findings else "empty"
     return RecoveryReport("seed", status, findings, {"checked_words": len(words)})
 
+
+def extract_private_keys(text: str) -> RecoveryReport:
+    """Extract hexadecimal key material from labeled dump lines."""
+
