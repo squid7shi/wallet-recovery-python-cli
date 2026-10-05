@@ -76,3 +76,7 @@ def extract_private_keys(text: str) -> RecoveryReport:
     for match in KEY_PATTERN.finditer(text):
         value = match.group(1).lower()
         if value not in findings:
+            findings.append(value)
+    status = "found" if findings else "empty"
+    return RecoveryReport("keys", status, findings, {"count": len(findings)})
+
