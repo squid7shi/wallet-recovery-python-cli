@@ -72,3 +72,7 @@ def find_seed_phrases(text: str, wordlist: Optional[Iterable[str]] = None) -> Re
 def extract_private_keys(text: str) -> RecoveryReport:
     """Extract hexadecimal key material from labeled dump lines."""
 
+    findings: List[str] = []
+    for match in KEY_PATTERN.finditer(text):
+        value = match.group(1).lower()
+        if value not in findings:
