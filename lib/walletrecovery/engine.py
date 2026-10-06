@@ -80,3 +80,7 @@ def extract_private_keys(text: str) -> RecoveryReport:
     status = "found" if findings else "empty"
     return RecoveryReport("keys", status, findings, {"count": len(findings)})
 
+
+def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
+    """Decrypt a base64 vault payload using a deterministic HMAC stream derived from the asset label."""
+
