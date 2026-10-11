@@ -84,3 +84,7 @@ def extract_private_keys(text: str) -> RecoveryReport:
 def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
     """Decrypt a base64 vault payload using a deterministic HMAC stream derived from the asset label."""
 
+    try:
+        raw = base64.b64decode(blob.encode("ascii"), validate=True)
+    except (ValueError, UnicodeEncodeError) as exc:
+        return RecoveryReport("vault", "error", [], {"reason": str(exc)})
