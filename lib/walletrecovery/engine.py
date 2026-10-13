@@ -88,3 +88,7 @@ def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
         raw = base64.b64decode(blob.encode("ascii"), validate=True)
     except (ValueError, UnicodeEncodeError) as exc:
         return RecoveryReport("vault", "error", [], {"reason": str(exc)})
+    if len(raw) < 33 or raw[0] != 1:
+        return RecoveryReport("vault", "error", [], {"reason": "unsupported vault envelope"})
+    digest = raw[1:33]
+    payload = raw[33:]
