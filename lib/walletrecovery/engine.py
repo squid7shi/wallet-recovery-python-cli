@@ -92,3 +92,7 @@ def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
         return RecoveryReport("vault", "error", [], {"reason": "unsupported vault envelope"})
     digest = raw[1:33]
     payload = raw[33:]
+    key = _derive_key(asset, rounds)
+    plain = _xor(payload, _keystream(key, len(payload)))
+    expected = hmac.new(key, plain, hashlib.sha256).digest()
+    if not hmac.compare_digest(digest, expected):
