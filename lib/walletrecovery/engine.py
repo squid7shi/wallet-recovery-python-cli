@@ -96,3 +96,7 @@ def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
     plain = _xor(payload, _keystream(key, len(payload)))
     expected = hmac.new(key, plain, hashlib.sha256).digest()
     if not hmac.compare_digest(digest, expected):
+        return RecoveryReport("vault", "error", [], {"reason": "integrity check failed"})
+    try:
+        decoded = plain.decode("utf-8")
+    except UnicodeDecodeError as exc:
