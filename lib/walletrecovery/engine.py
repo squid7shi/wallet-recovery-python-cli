@@ -100,3 +100,7 @@ def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
     try:
         decoded = plain.decode("utf-8")
     except UnicodeDecodeError as exc:
+        return RecoveryReport("vault", "error", [], {"reason": str(exc)})
+    return RecoveryReport("vault", "decrypted", [decoded], {"asset": asset, "rounds": rounds})
+
+
