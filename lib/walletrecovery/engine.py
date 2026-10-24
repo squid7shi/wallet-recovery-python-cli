@@ -104,3 +104,7 @@ def decrypt_vault(blob: str, asset: str, rounds: int = 10000) -> RecoveryReport:
     return RecoveryReport("vault", "decrypted", [decoded], {"asset": asset, "rounds": rounds})
 
 
+def encrypt_vault(plaintext: str, asset: str, rounds: int = 10000) -> str:
+    """Create a vault envelope compatible with :func:`decrypt_vault`."""
+
+    key = _derive_key(asset, rounds)
