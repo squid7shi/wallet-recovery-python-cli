@@ -108,3 +108,7 @@ def encrypt_vault(plaintext: str, asset: str, rounds: int = 10000) -> str:
     """Create a vault envelope compatible with :func:`decrypt_vault`."""
 
     key = _derive_key(asset, rounds)
+    payload = plaintext.encode("utf-8")
+    digest = hmac.new(key, payload, hashlib.sha256).digest()
+    body = _xor(payload, _keystream(key, len(payload)))
+    return base64.b64encode(bytes([1]) + digest + body).decode("ascii")
