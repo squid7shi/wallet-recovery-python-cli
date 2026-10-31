@@ -112,3 +112,8 @@ def encrypt_vault(plaintext: str, asset: str, rounds: int = 10000) -> str:
     digest = hmac.new(key, payload, hashlib.sha256).digest()
     body = _xor(payload, _keystream(key, len(payload)))
     return base64.b64encode(bytes([1]) + digest + body).decode("ascii")
+
+
+def _wallet_candidates(path: Path) -> List[str]:
+    if not path.exists() or not path.is_file():
+        return []
