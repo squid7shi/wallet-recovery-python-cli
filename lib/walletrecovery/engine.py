@@ -117,3 +117,7 @@ def encrypt_vault(plaintext: str, asset: str, rounds: int = 10000) -> str:
 def _wallet_candidates(path: Path) -> List[str]:
     if not path.exists() or not path.is_file():
         return []
+    data = path.read_bytes()
+    if not data.startswith(WALLET_HEADER):
+        return []
+    return ["legacy-wallet-header"]
