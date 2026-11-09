@@ -121,3 +121,7 @@ def _wallet_candidates(path: Path) -> List[str]:
     if not data.startswith(WALLET_HEADER):
         return []
     return ["legacy-wallet-header"]
+
+
+def recover_wallet_dat(path: Path, candidates: Sequence[str]) -> RecoveryReport:
+    """Check candidate passphrases against a wallet.dat header marker and report matches."""
