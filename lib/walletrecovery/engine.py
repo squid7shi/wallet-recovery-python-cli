@@ -125,3 +125,7 @@ def _wallet_candidates(path: Path) -> List[str]:
 
 def recover_wallet_dat(path: Path, candidates: Sequence[str]) -> RecoveryReport:
     """Check candidate passphrases against a wallet.dat header marker and report matches."""
+
+    markers = _wallet_candidates(path)
+    if not markers:
+        return RecoveryReport("wallet_dat", "error", [], {"reason": "unrecognized wallet file"})
