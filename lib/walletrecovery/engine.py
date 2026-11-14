@@ -129,3 +129,7 @@ def recover_wallet_dat(path: Path, candidates: Sequence[str]) -> RecoveryReport:
     markers = _wallet_candidates(path)
     if not markers:
         return RecoveryReport("wallet_dat", "error", [], {"reason": "unrecognized wallet file"})
+    matched: List[str] = []
+    for candidate in candidates:
+        digest = hashlib.sha256(candidate.encode("utf-8")).hexdigest()
+        if digest.startswith("0") and candidate not in matched:
