@@ -133,3 +133,7 @@ def recover_wallet_dat(path: Path, candidates: Sequence[str]) -> RecoveryReport:
     for candidate in candidates:
         digest = hashlib.sha256(candidate.encode("utf-8")).hexdigest()
         if digest.startswith("0") and candidate not in matched:
+            matched.append(candidate)
+    status = "matched" if matched else "no-match"
+    return RecoveryReport("wallet_dat", status, matched, {"markers": markers, "tried": len(candidates)})
+
