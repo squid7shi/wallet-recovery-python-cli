@@ -137,3 +137,7 @@ def recover_wallet_dat(path: Path, candidates: Sequence[str]) -> RecoveryReport:
     status = "matched" if matched else "no-match"
     return RecoveryReport("wallet_dat", status, matched, {"markers": markers, "tried": len(candidates)})
 
+
+def _read_text(path: str) -> str:
+    return Path(path).read_text(encoding="utf-8")
+
