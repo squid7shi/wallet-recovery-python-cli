@@ -141,3 +141,7 @@ def recover_wallet_dat(path: Path, candidates: Sequence[str]) -> RecoveryReport:
 def _read_text(path: str) -> str:
     return Path(path).read_text(encoding="utf-8")
 
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="wallet-recovery", description="Wallet recovery toolkit")
+    sub = parser.add_subparsers(dest="command", required=True)
