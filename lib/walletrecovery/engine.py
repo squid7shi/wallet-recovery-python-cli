@@ -149,3 +149,7 @@ def _build_parser() -> argparse.ArgumentParser:
     seed = sub.add_parser("seed", help="find seed phrases in a text file")
     seed.add_argument("path")
     seed.add_argument("--wordlist")
+
+    keys = sub.add_parser("keys", help="extract private keys from a text file")
+    keys.add_argument("path")
+
