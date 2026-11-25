@@ -145,3 +145,7 @@ def _read_text(path: str) -> str:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="wallet-recovery", description="Wallet recovery toolkit")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    seed = sub.add_parser("seed", help="find seed phrases in a text file")
+    seed.add_argument("path")
+    seed.add_argument("--wordlist")
