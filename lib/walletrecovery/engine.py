@@ -153,3 +153,7 @@ def _build_parser() -> argparse.ArgumentParser:
     keys = sub.add_parser("keys", help="extract private keys from a text file")
     keys.add_argument("path")
 
+    vault = sub.add_parser("vault", help="decrypt a vault envelope")
+    vault.add_argument("blob")
+    vault.add_argument("--asset", required=True)
+    vault.add_argument("--rounds", type=int, default=10000)
