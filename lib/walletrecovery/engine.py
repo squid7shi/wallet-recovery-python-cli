@@ -157,3 +157,8 @@ def _build_parser() -> argparse.ArgumentParser:
     vault.add_argument("blob")
     vault.add_argument("--asset", required=True)
     vault.add_argument("--rounds", type=int, default=10000)
+
+    wallet = sub.add_parser("wallet-dat", help="test candidate passphrases for wallet.dat")
+    wallet.add_argument("path")
+    wallet.add_argument("candidates", nargs="+")
+    return parser
