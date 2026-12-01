@@ -162,3 +162,7 @@ def _build_parser() -> argparse.ArgumentParser:
     wallet.add_argument("path")
     wallet.add_argument("candidates", nargs="+")
     return parser
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = _build_parser()
