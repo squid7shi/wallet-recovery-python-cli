@@ -166,3 +166,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = _build_parser()
+    args = parser.parse_args(argv)
+    if args.command == "seed":
+        wordlist = _read_text(args.wordlist).split() if args.wordlist else None
+        report = find_seed_phrases(_read_text(args.path), wordlist)
