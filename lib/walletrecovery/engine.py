@@ -170,3 +170,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.command == "seed":
         wordlist = _read_text(args.wordlist).split() if args.wordlist else None
         report = find_seed_phrases(_read_text(args.path), wordlist)
+    elif args.command == "keys":
+        report = extract_private_keys(_read_text(args.path))
+    elif args.command == "vault":
+        report = decrypt_vault(args.blob, args.asset, args.rounds)
