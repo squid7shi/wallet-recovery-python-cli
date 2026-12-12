@@ -174,3 +174,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         report = extract_private_keys(_read_text(args.path))
     elif args.command == "vault":
         report = decrypt_vault(args.blob, args.asset, args.rounds)
+    else:
+        report = recover_wallet_dat(Path(args.path), args.candidates)
+    print(report.to_json())
+    return 0 if report.status not in ("error", "no-match") else 1
