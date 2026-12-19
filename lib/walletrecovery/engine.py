@@ -178,3 +178,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         report = recover_wallet_dat(Path(args.path), args.candidates)
     print(report.to_json())
     return 0 if report.status not in ("error", "no-match") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
